@@ -72,3 +72,12 @@ test("a matched rule can be passed to the confirmation policy and blocked", asyn
 
   assert.equal(result?.block, true);
 });
+test("matches the required form with a trailing -Force", () => {
+  assert.deepEqual(
+    matchPowerShellRule('Remove-Item -Recurse -LiteralPath ".\\practice07-test" -Force'),
+    {
+      matched: true,
+      matchedRule: "remove-item-recursive-literal-path",
+    },
+  );
+});
