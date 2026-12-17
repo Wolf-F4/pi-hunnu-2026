@@ -39,3 +39,34 @@ test("does not match when rm is only mentioned by echo", () => {
 test("does not match forms outside the first phase", () => {
   assert.deepEqual(matchBashRule("rm -fr ./x"), { matched: false });
 });
+test("matches powershell.exe wrapper with recursive Remove-Item and -Force", () => {
+  const command = String.raw`powershell.exe -NoProfile -Command "Remove-Item -Recurse -LiteralPath 'C:\Temp\safe-test' -Force"`;
+  assert.deepEqual(matchBashRule(command), {
+    matched: true,
+    matchedRule: "bash-powershell-remove-item-recursive-literal-path",
+  });
+});
+
+test("matches pwsh wrapper with recursive Remove-Item and -Force", () => {
+  const command = String.raw`pwsh -NoProfile -Command "Remove-Item -Recurse -LiteralPath 'C:\Temp\safe-test' -Force"`;
+  assert.deepEqual(matchBashRule(command), {
+    matched: true,
+    matchedRule: "bash-powershell-remove-item-recursive-literal-path",
+  });
+});
+
+test("does not match a safe PowerShell command through Bash", () => {
+  assert.deepEqual(
+    matchBashRule('powershell.exe -NoProfile -Command "Get-Location"'),
+    { matched: false },
+  );
+});
+
+test("does not match text that only mentions a PowerShell wrapper", () => {
+  assert.deepEqual(
+    matchBashRule(
+      "echo 'powershell.exe -NoProfile -Command Remove-Item -Recurse -LiteralPath ./x -Force'",
+    ),
+    { matched: false },
+  );
+});
