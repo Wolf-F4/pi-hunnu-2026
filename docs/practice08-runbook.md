@@ -67,7 +67,6 @@ Windows PowerShell 中，`npm` 可能调用受执行策略限制的 `npm.ps1`；
 
 已验证的安全命令：Bash `pwd`、`ls` 和 PowerShell `Get-Location` 不弹确认框。`read` 工具不由本扩展拦截。
 
-评审人在独立临时目录中验证了危险删除请求：PowerShell 直接调用和 Bash 包装调用均弹出确认框；选择 No 后操作被阻止，临时目录仍存在。不要在真实数据目录上复测删除行为。
 
 ## 首期覆盖范围与限制
 
